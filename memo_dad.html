@@ -137,7 +137,7 @@
       .ai-backdrop, .google-topbar, nav, #read-progress, .no-print { display: none !important; }
       body { background: white !important; color: black !important; }
       article { border: none !important; box-shadow: none !important; }
-      figure { break-inside: avoid; page-break-inside: avoid; }
+      figure, .memo-poem { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -291,6 +291,23 @@
           </a>
         </div>
       </header>
+
+      <!-- Memorial Poem (七言纪念小诗) -->
+      <section aria-label="纪念小诗" class="memo-poem border-b border-gsurface-border/80 bg-gsurface-alt/70 px-6 py-7 sm:px-12 sm:py-8 dark:border-gdark-border dark:bg-gdark/50">
+        <div class="mx-auto max-w-xl text-center">
+          <div class="mb-4 inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.22em] text-gink-muted dark:text-[#9AA0A6]">
+            <span class="h-px w-6 bg-gsurface-border dark:bg-gdark-border" aria-hidden="true"></span>
+            <span class="font-serifsc accent-text">七言寄思</span>
+            <span class="h-px w-6 bg-gsurface-border dark:bg-gdark-border" aria-hidden="true"></span>
+          </div>
+          <blockquote class="font-serifsc space-y-2.5 text-[15.5px] leading-relaxed tracking-[0.06em] text-gink sm:text-[17.5px] sm:tracking-[0.12em] dark:text-[#E8EAED]">
+            <div><span class="inline-block">绿野双楼傍水流，</span><span class="inline-block">红花村畔度春秋。</span></div>
+            <div><span class="inline-block">归途省饼怜雏燕，</span><span class="inline-block">入校倾囊送远游。</span></div>
+            <div><span class="inline-block">椅畔轻眠犹念子，</span><span class="inline-block">灯前覆被未言休。</span></div>
+            <div><span class="inline-block">长空此去须徐步，</span><span class="inline-block">永伴儿心岁月悠。</span></div>
+          </blockquote>
+        </div>
+      </section>
 
       <!-- Letter Body (Original Chinese Text Preserved Verbatim) -->
       <div id="letter-body" class="letter-body font-serifsc space-y-6 px-6 py-8 text-[17px] leading-[2.05] text-gink/95 sm:px-12 sm:py-10 dark:text-[#E8EAED]">
