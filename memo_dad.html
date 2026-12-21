@@ -1,74 +1,422 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth" data-accent="multi">
 <head>
-  <title>爸爸请您慢些走</title>
-  <link rel="stylesheet"
-	href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" />
-<link rel="stylesheet" href="css/style.css" />
-<link rel="stylesheet"
-	href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-theme.min.css" />
-<script src="http://d3js.org/d3.v3.min.js"></script>
-<script
-	src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script
-	src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
-<script
-	src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-<script src="js/hp.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>爸爸请您慢些走 — In Memory of My Dear Dad · Chunqiu Zeng</title>
+  <meta name="description" content="爸爸请您慢些走 — A Letter in Memory of My Dear Dad, written on April 8, 2021 by Chunqiu Zeng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gblue: { DEFAULT: '#4285F4', dark: '#1A73E8', soft: '#E8F0FE', onDark: '#8AB4F8' },
+            gpurple: { DEFAULT: '#9334E6', dark: '#7627BB', soft: '#F3E8FD', onDark: '#C58AF9' },
+            ggreen: { DEFAULT: '#34A853', dark: '#1E8E3E', soft: '#E6F4EA', onDark: '#81C995' },
+            gsurface: { DEFAULT: '#FFFFFF', alt: '#F8F9FA', hover: '#F1F3F4', border: '#DADCE0' },
+            gink: { DEFAULT: '#202124', muted: '#5F6368', subtle: '#80868B' },
+            gdark: { DEFAULT: '#202124', card: '#292A2D', hover: '#303134', border: '#3C4043' },
+          },
+          fontFamily: {
+            display: ['"DM Sans"', 'Roboto', 'system-ui', 'sans-serif'],
+            sans: ['Roboto', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', '-apple-system', 'sans-serif'],
+            serifsc: ['"Noto Serif SC"', '"Songti SC"', '"STSong"', '"SimSun"', 'Georgia', 'serif'],
+            mono: ['"Roboto Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+    (function () {
+      try {
+        if (localStorage.getItem('theme-chunqiu-mc') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        const acc = localStorage.getItem('accent-chunqiu-mc');
+        const validAcc = (acc === 'multi' || acc === 'blue' || acc === 'purple' || acc === 'green') ? acc : 'multi';
+        document.documentElement.setAttribute('data-accent', validAcc);
+      } catch (e) {
+        document.documentElement.setAttribute('data-accent', 'multi');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Dynamic Google Material Control Accent Tokens (Matches index.html) */
+    :root {
+      --accent: #4285F4;
+      --accent-dark: #1A73E8;
+      --accent-soft: #E8F0FE;
+      --accent-on-dark: #8AB4F8;
+      --accent-rgb: 66, 133, 244;
+    }
+    html[data-accent="green"] {
+      --accent: #34A853;
+      --accent-dark: #1E8E3E;
+      --accent-soft: #E6F4EA;
+      --accent-on-dark: #81C995;
+      --accent-rgb: 52, 168, 83;
+    }
+    html[data-accent="purple"] {
+      --accent: #9334E6;
+      --accent-dark: #7627BB;
+      --accent-soft: #F3E8FD;
+      --accent-on-dark: #C58AF9;
+      --accent-rgb: 147, 52, 230;
+    }
+
+    .accent-bg { background-color: var(--accent-dark); color: #ffffff; }
+    .accent-bg:hover { filter: brightness(0.92); }
+    .accent-text { color: var(--accent-dark); }
+    .dark .accent-text { color: var(--accent-on-dark); }
+    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-dark); }
+    .dark .accent-soft-bg { background-color: rgba(var(--accent-rgb), 0.16); color: var(--accent-on-dark); }
+    .dark .text-gink-subtle { color: #9CA3AF; }
+    .accent-ring { border-color: rgba(var(--accent-rgb), 0.35); }
+
+    /* Signature Google-Style 3-Segment Line (Hard Stops, Zero Color Mixing) */
+    .google-topbar {
+      background: linear-gradient(
+        90deg,
+        #4285F4 0%, #4285F4 33.333%,
+        #9334E6 33.333%, #9334E6 66.666%,
+        #34A853 66.666%, #34A853 100%
+      );
+    }
+    html[data-accent="blue"] .google-topbar { background: #4285F4; }
+    html[data-accent="purple"] .google-topbar { background: #9334E6; }
+    html[data-accent="green"] .google-topbar { background: #34A853; }
+
+    /* Calm Single-Color Ambient Top Backdrop */
+    .ai-backdrop {
+      background-image:
+        radial-gradient(ellipse 72% 44% at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 64%),
+        linear-gradient(to right, rgba(var(--accent-rgb), 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--accent-rgb), 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 48%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 48%, transparent 100%);
+    }
+    .dark .ai-backdrop {
+      background-image:
+        radial-gradient(ellipse 74% 46% at 50% 0%, rgba(var(--accent-rgb), 0.14), transparent 64%),
+        linear-gradient(to right, rgba(var(--accent-rgb), 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--accent-rgb), 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Active Navigation Pill */
+    .nav-pill.active {
+      color: var(--accent-dark);
+      background-color: var(--accent-soft);
+    }
+    .dark .nav-pill.active {
+      color: var(--accent-on-dark);
+      background-color: rgba(var(--accent-rgb), 0.16);
+    }
+
+    /* Chinese Letter Typography */
+    .letter-body p {
+      text-indent: 2em;
+      text-align: justify;
+      word-break: break-word;
+    }
+    .letter-body p.letter-sig {
+      text-indent: 0;
+      text-align: right;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      .ai-backdrop, .google-topbar, nav, #read-progress, .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      article { border: none !important; box-shadow: none !important; }
+    }
+  </style>
 </head>
-<body>
-  
-  <div class="row" id="memo">
-		<div class="col-md-11 col-md-offset-1">
-			<div class="panel panel-default">
-				<div class="panel-heading">
-					<h3 class="panel-title topic">A Letter to Memorize My Dear Dad</h3>
-				</div>
-				<div class="panel-body text">
-					 <h3><a href="download/Slow_Down_DAD.pdf">爸爸请您慢些走</a></h3>
-  
-<p>爸爸您可知道， 您对我来说就是天。于2018年年中您被诊断为肝内胆管腺癌晚期，已经失去手术切除的机会。当弟弟电话告知我您的病情的时候，脑袋上“嗡”了一声，精神有些恍惚，内心是拒绝接受的。再三和弟弟确认后，真真切切的感受到了天要塌下来感觉， 胸口闷得慌。 因为那个时候，自己才在美国博士毕业后工作刚1年多，而您和妈妈虽然都已过60，却一直在辛辛苦苦的忙着家里的经营，不曾停过。总是希望自己在还能动弹的时候，多为子女减少些负担。觉得上天对您们不公，为我们三兄妹，为我们这个家，辛苦一辈子了，不曾享受过一点点清福。在理性冷静的同时，自己暗暗下了决心要与天一争，倾自己所有为您治病。
-					</p>
-<p>现在仍是一个谈”癌“色变的年代。但真正对癌的认识，特别是肝内胆管腺癌的了解，我们却知之甚少。立马停下手头的工作，一边请假回国，一边网上搜索相关肝内胆管腺癌的可能治疗机构和方案。同时和弟弟妹妹商量，为避免爸爸妈妈心理接受困难，我们决定暂时不告诉爸爸您实际病情，而对妈妈则找个适当的时机慢慢的透露。那段时间，每天晚上查询到凌晨3-4点，满脑子是化疗，放疗，靶向治疗，内分泌治疗、生物治疗，甚至包括一些微创治疗方法，如介入治疗、电化学治疗、激光治疗、微波热疗、超声热疗、冷冻治疗、射频治疗等等。我们在不同的三甲医院挂号包括川大华西，复旦大学附属医院，甚至为了搞清楚重粒子的治疗方案，我们也专门去了甘肃挂号咨询。最终综合考虑，选择了川大华西医院。
-					</p>
-<p>在成都双流机场，弟弟一家，再加上从浙江赶回的妹妹和外甥女一并来接上我。简单的寒暄后，没有了长时间不见的欣喜，相反车里却被整个癌的阴霾笼罩着，讨论着爸爸的病情。到了老家，爸爸依然无比欢喜，老早就从铺面出来迎着，妈妈则在家准备好我们最喜欢的饭菜。看着爸妈，面对饭菜这次我却索然无味。华西是国内综合实力排名第二的三甲医院， 可想而知住院排队是漫长的。为了弥补还不曾带着父母及家人一起出去游玩的机会，我们利用住院排队的时间，来到了青城山， 泡着温泉，住着星级宾馆。可以想象的是，勤俭质朴的二老，除了有子女在身边的喜悦之情，那就是一路上叮嘱我们要节省。而我的内心却是酸酸的，无比自责。
-					</p>
-<p>出游结束后，住院排队终究还是排上了。弟弟背着爸爸您的面，还是把实际病情告诉了妈妈，我们需要全家进入和癌抗争的战备状态。至今清晰记得，妈妈坐在副驾，努力抑制泪花，为了不让后座的爸爸感受到她的情绪低落到极致的情景。我是真心担心妈妈情绪崩溃。紧接着我们兵分两路，妹妹陪着妈妈回老家安置家里的经营，而我和弟弟则陪着爸爸入住华西医院。为了不让爸爸受到癌症病情的影响，我们给爸爸预定了独间病房。爸爸只是知道自己肝部有一个“良性的肿瘤”，这次住院目的是早些通过医疗手段把“良性肿瘤”控制下来。这次入院治疗总的还算成功。爸爸先后进行了植入输液管（PICC），抽了腹水，打了腹化，同时也进行了1个疗程的化疗。庆幸的是，爸爸并没有掉发的症状。不过整个过程持续了一个多月，爸爸也因为腹水涨，胃口不佳，经历了情绪低落的时候。聪明如是的爸爸，您应该早感受到了自己这个病和癌相关了，父子之间秘而不宣，只是因为您选择了把生命交托给儿子，积极配合治疗不去关心病情细节而已。
-					</p>
-<p>至此以后，全家人就进入了和癌抗争的白热化阶段。我们先后8个疗程的“安罗替尼+希罗达”，以及6个疗程的 “健择+白蛋白紫衫醇”化疗方案，而后再次转为 “仑伐替尼+ PD1”。 整个过程我感激于全家团结一致，各尽所能，积极应对病情的各种突发状况，也谢谢爸爸您的勇敢和绝对的对家人的信任。在这近三年的抗癌过程中，爸爸您是幸运的，因为CT 报告总是显示病情得到了有效的控制，比较稳定。直到2021年2月20日，因为体内有出血现象 和黄疸再次入院。但由于多个症状并发，所有抗癌药物暂停。先后通过多次输血和止血来控制内部出血。通过胆汁引流解决黄疸问题，抽腹水解决腹胀问题。由于癌细胞发展太快，最终也没能把这些并发症状控制住。医生也暗示不会有太多有效的进展，我甚至通过公司在全球找顶级专家确认，最终对于爸爸的情况，我们能做的已经不是太多了。这个过程中，爸爸不能饮食，甚至不能喝水，全靠营养液支撑。身体也在不停的消瘦，甚至很多时候开始胡言乱语。最终我们鼓起勇气问爸爸，这么久在病床上了，想要回老家看看么。爸爸心领神会，含着泪闭上眼说好。
-					</p>
-<p>回到老家以后，爸爸您最终因为身体的虚弱，以及体内渗血，于2021年4月8日凌晨2点26分永远的离开了我们。
-					</p>
-<p>爸爸，经过三年的与癌斗争，知道您已经乏了，下定决心要离开我们了，但儿子恳请您把脚步放慢一点，再慢一点点，求求您不要不理我。我想让您记得我，哪怕就一遍。
-					</p>
-<p>爸爸，还记得您第一次见到我的样子么？我应该是记不得的。妈妈说，我出生的时候您正在渡口打工，当您回到家第一次见到我的时候，整天抱着不曾离手，您是不是在那个时候就下定决心要用毕生的精力来呵护，培养我呢？一直没来得及问您，我是不是让您超碎了心！
-					</p>
-<p>爸爸，您知道吗？ 您一直是我成长过程中的骄傲。80年代的农村，普遍文化程度不高。您是我们村少有的几个高中生之一。学校题目不会时，我总是可以在您那儿先于别的同学寻求到解题思路，就连同村别的小伙伴也都来向您请教。爸爸，您知道我在旁边有多骄傲吗？由于您的优秀，在我很小的时候，您就被任命为村干部，任劳任怨，这一干就是20多年。我们村的名字叫红花村，我常常戏言我是“红花会总舵主”的儿子，也是一枚不折不扣的“官二代”。当然这仅仅是个玩笑，但我心底却由衷的为您的优秀，尽职尽责感到骄傲，爸爸您又知道吗，有超过200家村民来给您送行，他们都感恩于您的好。
-					</p>
-<p>爸爸，您清楚我的人生目标是在您的启发中建立起来的吗？从小，我就觉得我要像爸爸您一样，也要念上高中。但我又暗暗藏了私心，我得必须超过爸爸，也要让爸爸您为我骄傲。但那个小小的我，哪里知道高中以后应该要怎么走。我就偷偷的十万个为什么的方式问询您，“爸爸，高中以后要念什么”？ 您说 “大学”，“大学以后呢？”， “研究生”， “那研究生以后呢？”， “博士”， “博士以后呢？”，“博士后”，“那博士后以后呢？”， 您看了看我说，“那后面应该就要出国深造，当科学家了吧！”。 虽然这些答案不是那么完美，这次对话给我留下了深刻的印象，让我树立了长大了要当科学家的理想。 不知不觉，自己这么多年也真的在沿着这个路径来到了美国。爸爸请原谅我的私心， 但我还是要弱弱的问，爸爸，您有为我骄傲吗？
-					</p>
-<p>爸爸您又是否记得，那个时候咱家庭条件不好，妈妈给您准备赶集路上吃的煎饼，您总是舍不得吃，因为您知道每每赶集回来，我们三兄妹就像嗷嗷待哺的新生燕儿，会远远迎着您回来，盼着有带好吃的回来。这个时候的您看着我们三分享这个煎饼的满足感，不知是否可以替换您自己一天的饥肠辘辘。每每想起这些，就会对自己那个时候的不懂事憎恨不已。
-					</p>
-<p>爸爸，您知道吗是您的远见与坚持支撑起我们这个家，成就了我们三兄妹？80年代农村观念比较陈旧，通常父母让小孩念书的目的就是能认识字，为以后去大城市打工做准备。所以家里小孩能念完初中就基本差不多了，更不用提上大学了。在我们很小的时候，您就坚持认为念书是我们的唯一出路。甚至有些时候，一些同村叔叔阿姨当面跟您宣称读书无用论。但我们三兄妹从您和妈妈那儿收到的却认永远是“只要你们能读到哪儿，我们就送到哪儿”。我内心深处是无比的感激您和妈妈的这份远见和坚持，甚至暗暗下了决心，我要通过上大学来改变农村这些旧观念。爸爸您记得吗，我们三兄妹中的每一个都是您领着进大学校园去报道的。清楚的记得我大学报道的那天，您担心我钱不够用，把身上所有带的钱都给了我，仅仅给自己留下返程的车票钱。安顿好我以后，送您上返程车时，您那欣慰的回眸和不舍的挥手，让我终生难以忘怀。
-					</p>
-<p>爸爸您知道吗？儿子已经长大了，能照顾好自己也能像您一样撑起一个家。小时候，我喜欢晚上躺床上看书，也就经常看着看着睡着，忘记关灯。记不清多少次，您总是默默的来给我关灯盖被子。后面上大学了，离家远一些。村子那时交通很不方便，基本要走上十几里地，才能乘上去学校的客车。您和妈妈总是放心不下我，您无数次坚持送我去乘车，也无数次远远的来接我回家。甚至在2019年，在抗癌期间。我回国在家，打算顺道自己去医院体检一下。您非要陪我一起去医院，说您不放心，而我心理暗暗抱怨，我都这么大个人了，都可以去到国外了，难道在熟悉的成都还会有啥不放心的么。熬不过您，还是让您陪着我去了。 您那个时候身体因常年吃抗癌药，精神状态已经远远不如送我去学校的那个年纪。到了医院，我给您找好一个椅子，让您坐着等我。等我办完手续回来，看着您一直在椅子上打盹，心理那个五谷杂陈的滋味记忆犹新。爸爸，如今，儿子也已经结婚有了自己的家，您为我操心都一辈子了，您就把心放宽一些吧。
-					</p>
-<p>爸爸您知道吗，我的每一次无论是学业，生活还是工作中，取得的任意一点进展或者成绩，我最希望取悦和分享的人就是您。我的第一次拿到奖学金，我的第一次实习，我的第一次工作，我的第一份薪水，我的第一次出国，我的第一次论文录取，我的第一个博士毕业，我的第一次收获爱情，我的第一辆车，我的第一套房， 我的第一次晋升，等等。 所有的这一切都离不开爸爸您对我的含辛茹苦的呵护和培养。我知道爸爸您很累很累了，想歇歇了。但爸爸，我求求您不要忘了我，不要不理我，未来我还有很多要跟您分享，您永远是儿子心灵深处最亮，最晴朗，最温暖的那片天。
+<body class="relative min-h-screen bg-white text-gink antialiased transition-colors duration-200 selection:bg-gblue-soft selection:text-gblue-dark dark:bg-gdark dark:text-[#E8EAED] dark:selection:bg-gblue/30 dark:selection:text-white">
 
-					</p>
+  <!-- Calm Ambient Backdrop -->
+  <div class="ai-backdrop pointer-events-none fixed inset-x-0 top-0 -z-20 h-[520px] w-full no-print"></div>
 
+  <!-- Signature Top Google Segmented Accent Strip -->
+  <div class="google-topbar fixed inset-x-0 top-0 z-50 h-1 transition-all duration-300 no-print"></div>
 
+  <!-- Sticky Glassmorphic Navigation Bar (Matches index.html) -->
+  <nav class="sticky top-1 z-40 border-b border-gsurface-border/80 bg-white/85 backdrop-blur-xl dark:border-gdark-border/90 dark:bg-gdark/85 no-print" aria-label="Section navigation">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+        <a href="index.html" class="flex shrink-0 items-center gap-2.5">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gblue p-0.5 shadow-sm">
+            <span class="flex h-full w-full items-center justify-center rounded-[6px] bg-[#0B1224]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="2.5" x2="12" y2="5.5" stroke="#8AB4F8" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12" cy="2" r="1.3" fill="#8AB4F8"/>
+                <rect x="4" y="6" width="16" height="12" rx="4.5" stroke="#8AB4F8" stroke-width="1.7"/>
+                <circle cx="9.2" cy="11.5" r="1.5" fill="#8AB4F8"/>
+                <circle cx="14.8" cy="11.5" r="1.5" fill="#8AB4F8"/>
+                <path d="M9 15.2h6" stroke="#8AB4F8" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </span>
+          <span class="font-display text-base font-bold tracking-tight text-gink dark:text-white">
+            <span class="accent-text">C</span>hunqiu Zeng
+          </span>
+          <span class="hidden rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[10px] text-gink-muted ring-1 ring-gsurface-border sm:inline dark:bg-gdark-card dark:text-[#9AA0A6] dark:ring-gdark-border">Google · Search &amp; AI</span>
+        </a>
 
-<p align='right'>
-您的大儿子叩首却不愿拜别
-  </p>
-  <p align='right'>
-泣书于2021年4月8日
-  </p>
-				</div>
-			</div>
-		</div>
-	</div>
- 
-  
+        <!-- Desktop Section Links -->
+        <div class="hidden items-center gap-1 lg:flex">
+          <a href="index.html#top" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            About
+          </a>
+          <a href="index.html#experience" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Experience
+          </a>
+          <a href="index.html#publications" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-ggreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Papers
+          </a>
+          <a href="index.html#talks" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-gpurple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            Talks
+          </a>
+          <a href="index.html#honors" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Honors
+          </a>
+          <a href="index.html#projects" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-ggreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Projects
+          </a>
+          <a href="index.html#visitors" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5 text-gpurple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+            Geo
+          </a>
+          <a href="memo_dad.html" aria-current="page" class="nav-pill active inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition" title="In Memory of My Dear Dad">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Memories
+          </a>
+        </div>
+
+        <!-- Right Quick Controls -->
+        <div class="flex shrink-0 items-center gap-1.5">
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-gsurface-alt px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Home</span>
+          </a>
+          <button id="theme-toggle-nav" type="button" aria-label="Toggle dark mode"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gsurface-border bg-white text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gdark-hover transition">
+            <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Scrollable Pill Strip -->
+      <div class="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-gsurface-border/60 px-3 py-1.5 lg:hidden dark:border-gdark-border">
+        <a href="index.html#top" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>About</a>
+        <a href="index.html#experience" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Experience</a>
+        <a href="index.html#publications" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Papers</a>
+        <a href="index.html#talks" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gpurple"></span>Talks</a>
+        <a href="index.html#honors" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Honors</a>
+        <a href="index.html#projects" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Projects</a>
+        <a href="index.html#visitors" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gpurple"></span>Geo</a>
+        <a href="memo_dad.html" aria-current="page" class="nav-pill active inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition"><span class="h-2 w-2 rounded-full" style="background-color: var(--accent);"></span>Memories</a>
+      </div>
+    </div>
+    <!-- Subtle Reading Progress Bar -->
+    <div id="read-progress" class="h-0.5 w-0 transition-[width] duration-75" style="background-color: var(--accent);"></div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main id="top" class="mx-auto max-w-4xl px-4 pt-8 pb-16 sm:px-6">
+
+    <!-- Reading Card -->
+    <article id="memo" class="overflow-hidden rounded-3xl border border-gsurface-border bg-white/95 shadow-sm dark:border-gdark-border dark:bg-gdark-card">
+      <div class="google-topbar h-1.5 w-full"></div>
+
+      <!-- Letter Header -->
+      <header class="border-b border-gsurface-border/80 px-6 py-8 sm:px-12 sm:py-10 dark:border-gdark-border">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="accent-soft-bg accent-ring inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            In Memory of My Dear Dad · 2021.04.08
+          </span>
+
+          <!-- Reading Controls -->
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark" role="group" aria-label="Font style">
+              <button id="font-serif-btn" type="button" class="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-gink shadow-sm dark:bg-gdark-card dark:text-white transition">宋体</button>
+              <button id="font-sans-btn" type="button" class="rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">黑体</button>
+            </div>
+            <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark" role="group" aria-label="Font size">
+              <button id="size-dec-btn" type="button" aria-label="Decrease font size" class="rounded-full px-2.5 py-1 font-mono text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">A-</button>
+              <button id="size-inc-btn" type="button" aria-label="Increase font size" class="rounded-full px-2.5 py-1 font-mono text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="mt-5 font-serifsc text-3xl font-bold tracking-wide text-gink sm:text-4xl dark:text-white">
+          爸爸请您慢些走
+        </h1>
+        <p class="mt-2 font-display text-sm font-medium text-gink-muted dark:text-[#BDC1C6]">
+          A Letter to Memorize My Dear Dad
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2 no-print">
+          <a href="download/Slow_Down_DAD.pdf" target="_blank" rel="noopener noreferrer"
+             class="accent-bg inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium shadow-sm transition">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Letter (PDF)
+          </a>
+          <button type="button" onclick="window.print()"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print
+          </button>
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink-muted hover:bg-gsurface-hover hover:text-gink dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:bg-gdark-hover dark:hover:text-white transition">
+            ← Back to Homepage
+          </a>
+        </div>
+      </header>
+
+      <!-- Letter Body (Original Chinese Text Preserved Verbatim) -->
+      <div id="letter-body" class="letter-body font-serifsc space-y-6 px-6 py-8 text-[17px] leading-[2.05] text-gink/95 sm:px-12 sm:py-10 dark:text-[#E8EAED]">
+        <p>爸爸您可知道， 您对我来说就是天。于2018年年中您被诊断为肝内胆管腺癌晚期，已经失去手术切除的机会。当弟弟电话告知我您的病情的时候，脑袋上“嗡”了一声，精神有些恍惚，内心是拒绝接受的。再三和弟弟确认后，真真切切的感受到了天要塌下来感觉， 胸口闷得慌。 因为那个时候，自己才在美国博士毕业后工作刚1年多，而您和妈妈虽然都已过60，却一直在辛辛苦苦的忙着家里的经营，不曾停过。总是希望自己在还能动弹的时候，多为子女减少些负担。觉得上天对您们不公，为我们三兄妹，为我们这个家，辛苦一辈子了，不曾享受过一点点清福。在理性冷静的同时，自己暗暗下了决心要与天一争，倾自己所有为您治病。</p>
+
+        <p>现在仍是一个谈”癌“色变的年代。但真正对癌的认识，特别是肝内胆管腺癌的了解，我们却知之甚少。立马停下手头的工作，一边请假回国，一边网上搜索相关肝内胆管腺癌的可能治疗机构和方案。同时和弟弟妹妹商量，为避免爸爸妈妈心理接受困难，我们决定暂时不告诉爸爸您实际病情，而对妈妈则找个适当的时机慢慢的透露。那段时间，每天晚上查询到凌晨3-4点，满脑子是化疗，放疗，靶向治疗，内分泌治疗、生物治疗，甚至包括一些微创治疗方法，如介入治疗、电化学治疗、激光治疗、微波热疗、超声热疗、冷冻治疗、射频治疗等等。我们在不同的三甲医院挂号包括川大华西，复旦大学附属医院，甚至为了搞清楚重粒子的治疗方案，我们也专门去了甘肃挂号咨询。最终综合考虑，选择了川大华西医院。</p>
+
+        <p>在成都双流机场，弟弟一家，再加上从浙江赶回的妹妹和外甥女一并来接上我。简单的寒暄后，没有了长时间不见的欣喜，相反车里却被整个癌的阴霾笼罩着，讨论着爸爸的病情。到了老家，爸爸依然无比欢喜，老早就从铺面出来迎着，妈妈则在家准备好我们最喜欢的饭菜。看着爸妈，面对饭菜这次我却索然无味。华西是国内综合实力排名第二的三甲医院， 可想而知住院排队是漫长的。为了弥补还不曾带着父母及家人一起出去游玩的机会，我们利用住院排队的时间，来到了青城山， 泡着温泉，住着星级宾馆。可以想象的是，勤俭质朴的二老，除了有子女在身边的喜悦之情，那就是一路上叮嘱我们要节省。而我的内心却是酸酸的，无比自责。</p>
+
+        <p>出游结束后，住院排队终究还是排上了。弟弟背着爸爸您的面，还是把实际病情告诉了妈妈，我们需要全家进入和癌抗争的战备状态。至今清晰记得，妈妈坐在副驾，努力抑制泪花，为了不让后座的爸爸感受到她的情绪低落到极致的情景。我是真心担心妈妈情绪崩溃。紧接着我们兵分两路，妹妹陪着妈妈回老家安置家里的经营，而我和弟弟则陪着爸爸入住华西医院。为了不让爸爸受到癌症病情的影响，我们给爸爸预定了独间病房。爸爸只是知道自己肝部有一个“良性的肿瘤”，这次住院目的是早些通过医疗手段把“良性肿瘤”控制下来。这次入院治疗总的还算成功。爸爸先后进行了植入输液管（PICC），抽了腹水，打了腹化，同时也进行了1个疗程的化疗。庆幸的是，爸爸并没有掉发的症状。不过整个过程持续了一个多月，爸爸也因为腹水涨，胃口不佳，经历了情绪低落的时候。聪明如是的爸爸，您应该早感受到了自己这个病和癌相关了，父子之间秘而不宣，只是因为您选择了把生命交托给儿子，积极配合治疗不去关心病情细节而已。</p>
+
+        <p>至此以后，全家人就进入了和癌抗争的白热化阶段。我们先后8个疗程的“安罗替尼+希罗达”，以及6个疗程的 “健择+白蛋白紫衫醇”化疗方案，而后再次转为 “仑伐替尼+ PD1”。 整个过程我感激于全家团结一致，各尽所能，积极应对病情的各种突发状况，也谢谢爸爸您的勇敢和绝对的对家人的信任。在这近三年的抗癌过程中，爸爸您是幸运的，因为CT 报告总是显示病情得到了有效的控制，比较稳定。直到2021年2月20日，因为体内有出血现象 和黄疸再次入院。但由于多个症状并发，所有抗癌药物暂停。先后通过多次输血和止血来控制内部出血。通过胆汁引流解决黄疸问题，抽腹水解决腹胀问题。由于癌细胞发展太快，最终也没能把这些并发症状控制住。医生也暗示不会有太多有效的进展，我甚至通过公司在全球找顶级专家确认，最终对于爸爸的情况，我们能做的已经不是太多了。这个过程中，爸爸不能饮食，甚至不能喝水，全靠营养液支撑。身体也在不停的消瘦，甚至很多时候开始胡言乱语。最终我们鼓起勇气问爸爸，这么久在病床上了，想要回老家看看么。爸爸心领神会，含着泪闭上眼说好。</p>
+
+        <p>回到老家以后，爸爸您最终因为身体的虚弱，以及体内渗血，于2021年4月8日凌晨2点26分永远的离开了我们。</p>
+
+        <div class="my-8 flex items-center justify-center gap-3 text-gink-subtle/60" aria-hidden="true">
+          <span class="h-px w-12 bg-gsurface-border dark:bg-gdark-border"></span>
+          <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);"></span>
+          <span class="h-px w-12 bg-gsurface-border dark:bg-gdark-border"></span>
+        </div>
+
+        <p>爸爸，经过三年的与癌斗争，知道您已经乏了，下定决心要离开我们了，但儿子恳请您把脚步放慢一点，再慢一点点，求求您不要不理我。我想让您记得我，哪怕就一遍。</p>
+
+        <p>爸爸，还记得您第一次见到我的样子么？我应该是记不得的。妈妈说，我出生的时候您正在渡口打工，当您回到家第一次见到我的时候，整天抱着不曾离手，您是不是在那个时候就下定决心要用毕生的精力来呵护，培养我呢？一直没来得及问您，我是不是让您超碎了心！</p>
+
+        <p>爸爸，您知道吗？ 您一直是我成长过程中的骄傲。80年代的农村，普遍文化程度不高。您是我们村少有的几个高中生之一。学校题目不会时，我总是可以在您那儿先于别的同学寻求到解题思路，就连同村别的小伙伴也都来向您请教。爸爸，您知道我在旁边有多骄傲吗？由于您的优秀，在我很小的时候，您就被任命为村干部，任劳任怨，这一干就是20多年。我们村的名字叫红花村，我常常戏言我是“红花会总舵主”的儿子，也是一枚不折不扣的“官二代”。当然这仅仅是个玩笑，但我心底却由衷的为您的优秀，尽职尽责感到骄傲，爸爸您又知道吗，有超过200家村民来给您送行，他们都感恩于您的好。</p>
+
+        <p>爸爸，您清楚我的人生目标是在您的启发中建立起来的吗？从小，我就觉得我要像爸爸您一样，也要念上高中。但我又暗暗藏了私心，我得必须超过爸爸，也要让爸爸您为我骄傲。但那个小小的我，哪里知道高中以后应该要怎么走。我就偷偷的十万个为什么的方式问询您，“爸爸，高中以后要念什么”？ 您说 “大学”，“大学以后呢？”， “研究生”， “那研究生以后呢？”， “博士”， “博士以后呢？”，“博士后”，“那博士后以后呢？”， 您看了看我说，“那后面应该就要出国深造，当科学家了吧！”。 虽然这些答案不是那么完美，这次对话给我留下了深刻的印象，让我树立了长大了要当科学家的理想。 不知不觉，自己这么多年也真的在沿着这个路径来到了美国。爸爸请原谅我的私心， 但我还是要弱弱的问，爸爸，您有为我骄傲吗？</p>
+
+        <p>爸爸您又是否记得，那个时候咱家庭条件不好，妈妈给您准备赶集路上吃的煎饼，您总是舍不得吃，因为您知道每每赶集回来，我们三兄妹就像嗷嗷待哺的新生燕儿，会远远迎着您回来，盼着有带好吃的回来。这个时候的您看着我们三分享这个煎饼的满足感，不知是否可以替换您自己一天的饥肠辘辘。每每想起这些，就会对自己那个时候的不懂事憎恨不已。</p>
+
+        <p>爸爸，您知道吗是您的远见与坚持支撑起我们这个家，成就了我们三兄妹？80年代农村观念比较陈旧，通常父母让小孩念书的目的就是能认识字，为以后去大城市打工做准备。所以家里小孩能念完初中就基本差不多了，更不用提上大学了。在我们很小的时候，您就坚持认为念书是我们的唯一出路。甚至有些时候，一些同村叔叔阿姨当面跟您宣称读书无用论。但我们三兄妹从您和妈妈那儿收到的却认永远是“只要你们能读到哪儿，我们就送到哪儿”。我内心深处是无比的感激您和妈妈的这份远见和坚持，甚至暗暗下了决心，我要通过上大学来改变农村这些旧观念。爸爸您记得吗，我们三兄妹中的每一个都是您领着进大学校园去报道的。清楚的记得我大学报道的那天，您担心我钱不够用，把身上所有带的钱都给了我，仅仅给自己留下返程的车票钱。安顿好我以后，送您上返程车时，您那欣慰的回眸和不舍的挥手，让我终生难以忘怀。</p>
+
+        <p>爸爸您知道吗？儿子已经长大了，能照顾好自己也能像您一样撑起一个家。小时候，我喜欢晚上躺床上看书，也就经常看着看着睡着，忘记关灯。记不清多少次，您总是默默的来给我关灯盖被子。后面上大学了，离家远一些。村子那时交通很不方便，基本要走上十几里地，才能乘上去学校的客车。您和妈妈总是放心不下我，您无数次坚持送我去乘车，也无数次远远的来接我回家。甚至在2019年，在抗癌期间。我回国在家，打算顺道自己去医院体检一下。您非要陪我一起去医院，说您不放心，而我心理暗暗抱怨，我都这么大个人了，都可以去到国外了，难道在熟悉的成都还会有啥不放心的么。熬不过您，还是让您陪着我去了。 您那个时候身体因常年吃抗癌药，精神状态已经远远不如送我去学校的那个年纪。到了医院，我给您找好一个椅子，让您坐着等我。等我办完手续回来，看着您一直在椅子上打盹，心理那个五谷杂陈的滋味记忆犹新。爸爸，如今，儿子也已经结婚有了自己的家，您为我操心都一辈子了，您就把心放宽一些吧。</p>
+
+        <p>爸爸您知道吗，我的每一次无论是学业，生活还是工作中，取得的任意一点进展或者成绩，我最希望取悦和分享的人就是您。我的第一次拿到奖学金，我的第一次实习，我的第一次工作，我的第一份薪水，我的第一次出国，我的第一次论文录取，我的第一个博士毕业，我的第一次收获爱情，我的第一辆车，我的第一套房， 我的第一次晋升，等等。 所有的这一切都离不开爸爸您对我的含辛茹苦的呵护和培养。我知道爸爸您很累很累了，想歇歇了。但爸爸，我求求您不要忘了我，不要不理我，未来我还有很多要跟您分享，您永远是儿子心灵深处最亮，最晴朗，最温暖的那片天。</p>
+
+        <!-- Signature Block -->
+        <div class="mt-10 border-t border-gsurface-border/80 pt-6 space-y-1.5 dark:border-gdark-border">
+          <p class="letter-sig font-medium text-gink dark:text-white">您的大儿子叩首却不愿拜别</p>
+          <p class="letter-sig text-sm text-gink-muted dark:text-[#BDC1C6]">泣书于2021年4月8日</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- FOOTER (Matches index.html) -->
+    <footer class="mt-14 pt-6">
+      <div class="google-topbar mb-6 h-0.5 w-full rounded-full opacity-80"></div>
+      <div class="flex flex-col items-center justify-between gap-2 text-xs text-gink-subtle sm:flex-row">
+        <span class="flex items-center gap-2">
+          <span class="inline-flex h-1.5 w-7 overflow-hidden rounded-full">
+            <span class="h-full w-1/3 bg-gblue"></span>
+            <span class="h-full w-1/3 bg-gpurple"></span>
+            <span class="h-full w-1/3 bg-ggreen"></span>
+          </span>
+          © 2026 Dr. Chunqiu Zeng · grandzeng.github.io
+        </span>
+        <div class="flex items-center gap-4 no-print">
+          <a href="index.html" class="hover:text-gink hover:underline dark:hover:text-white">← Homepage</a>
+          <a href="#top" class="accent-text font-medium hover:underline">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      function safeStoreSet(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      // Dark mode toggle synced with index.html
+      const navThemeBtn = document.getElementById('theme-toggle-nav');
+      if (navThemeBtn) {
+        navThemeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          safeStoreSet('theme-chunqiu-mc', isDark ? 'dark' : 'light');
+        });
+      }
+
+      // Reading font family & size controls
+      const bodyEl = document.getElementById('letter-body');
+      const serifBtn = document.getElementById('font-serif-btn');
+      const sansBtn = document.getElementById('font-sans-btn');
+      const decBtn = document.getElementById('size-dec-btn');
+      const incBtn = document.getElementById('size-inc-btn');
+      const activeCls = 'rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-gink shadow-sm dark:bg-gdark-card dark:text-white transition';
+      const idleCls = 'rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
+
+      let fontSize = 17;
+      if (bodyEl) {
+        if (serifBtn && sansBtn) {
+          serifBtn.addEventListener('click', () => {
+            bodyEl.classList.remove('font-sans');
+            bodyEl.classList.add('font-serifsc');
+            serifBtn.className = activeCls;
+            sansBtn.className = idleCls;
+          });
+          sansBtn.addEventListener('click', () => {
+            bodyEl.classList.remove('font-serifsc');
+            bodyEl.classList.add('font-sans');
+            sansBtn.className = activeCls;
+            serifBtn.className = idleCls;
+          });
+        }
+        if (decBtn && incBtn) {
+          decBtn.addEventListener('click', () => {
+            fontSize = Math.max(14, fontSize - 1);
+            bodyEl.style.fontSize = fontSize + 'px';
+          });
+          incBtn.addEventListener('click', () => {
+            fontSize = Math.min(23, fontSize + 1);
+            bodyEl.style.fontSize = fontSize + 'px';
+          });
+        }
+      }
+
+      // Subtle reading progress bar
+      const bar = document.getElementById('read-progress');
+      if (bar) {
+        window.addEventListener('scroll', () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+          bar.style.width = pct.toFixed(1) + '%';
+        }, { passive: true });
+      }
+    })();
+  </script>
 </body>
 </html>
