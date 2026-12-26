@@ -1115,20 +1115,24 @@
           <div>
             <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gpurple-dark dark:text-gpurple-onDark">[06] · Geo Telemetry</p>
             <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Global Visitor Map</h2>
-            <p class="text-xs text-gink-subtle">Live visits tracked via <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">eXTReMe Tracking ↗</a> · 5,708 visits · 61 regions (since Mar 2017)</p>
+            <p class="text-xs text-gink-subtle">Live visits tracked via <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">eXTReMe Tracking ↗</a> · <span data-visitor-stat="visits">5,708</span> visits · <span data-visitor-stat="regions">61</span> regions (since Mar 2017)<span id="visitor-updated"></span></p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
           <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center hover:opacity-90 transition dark:bg-gblue/20">
-            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">5,708</span>
+            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark" data-visitor-stat="visits">5,708</span>
             <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Visits</span>
           </a>
+          <a id="visitor-24h" title="Visits in the last 24 hours (updated about every 3 hours)" href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="hidden rounded-2xl bg-gblue-soft px-4 py-1.5 text-center hover:opacity-90 transition dark:bg-gblue/20">
+            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark" data-visitor-stat="last24h"></span>
+            <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Last 24h</span>
+          </a>
           <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center hover:opacity-90 transition dark:bg-gblue/20">
-            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">4,561</span>
+            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark" data-visitor-stat="unique">4,561</span>
             <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Unique</span>
           </a>
           <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center hover:opacity-90 transition dark:bg-gblue/20">
-            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">61</span>
+            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark" data-visitor-stat="regions">61</span>
             <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Regions</span>
           </a>
         </div>
@@ -1142,7 +1146,7 @@
           <div id="visitor-map-slot" class="relative w-full overflow-hidden rounded-xl border border-gblue/25 bg-[#F4F8FF] p-2 dark:border-gblue-onDark/30 dark:bg-[#0D1322]">
             <span class="pointer-events-none absolute right-2.5 top-2 z-10 inline-flex items-center gap-1.5 rounded-full border border-gblue/25 bg-white/80 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-wider text-gblue-dark backdrop-blur-sm dark:border-gblue-onDark/30 dark:bg-[#111827]/80 dark:text-gblue-onDark">
               <span class="h-1.5 w-1.5 rounded-full bg-gblue"></span>
-              GEO.NET · 61 NODES
+              <span>GEO.NET · <span data-visitor-stat="regions">61</span> NODES</span>
             </span>
             <div class="map-scanline pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-gblue/15 to-transparent dark:via-gblue/20"></div>
             <svg id="visitor-map-svg" viewBox="0 0 800 380" class="block h-auto w-full select-none" role="img" aria-label="Interactive world map of visitor regions from eXTReMe Tracking">
@@ -1185,10 +1189,10 @@
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>
               Top Visitor Regions
             </p>
-            <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[9px] text-gink-subtle hover:text-gblue-dark dark:bg-gdark dark:hover:text-gblue-onDark">Dec 2026 ↗</a>
+            <a href="https://extremetracking.com/free?login=zengcq" target="_blank" rel="noopener noreferrer" class="rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[9px] text-gink-subtle hover:text-gblue-dark dark:bg-gdark dark:hover:text-gblue-onDark"><span id="visitor-month">Dec 2026</span> ↗</a>
           </div>
 
-          <div class="mt-4 space-y-2.5 text-xs">
+          <div id="visitor-top-list" class="mt-4 space-y-2.5 text-xs">
             <div>
               <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">United States</span><span class="font-mono text-[11px] text-gink-subtle">2,950 (64.7%)</span></div>
               <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:100%"></div></div>
@@ -1223,7 +1227,7 @@
             </div>
           </div>
 
-          <p class="mt-4 border-t border-gsurface-border pt-3 text-[11px] leading-relaxed text-gink-subtle dark:border-gdark-border">
+          <p id="visitor-more" class="mt-4 border-t border-gsurface-border pt-3 text-[11px] leading-relaxed text-gink-subtle dark:border-gdark-border">
             + 53 more regions incl. United Kingdom (25), Russia (22), South Korea (22), Brazil (14), Netherlands (14), Taiwan (12), Australia (12), France (10) &amp; more.
           </p>
         </div>
@@ -1992,7 +1996,9 @@
     }
     document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
 
-    // ---- Interactive World Visitor Map (Verified eXTReMe Tracking Regions) ----
+    // ---- Interactive World Visitor Map (eXTReMe Tracking) ----
+    // Live figures come from data/visitors.json, refreshed by .github/workflows/update-visitors.yml.
+    // The numbers in the HTML and VISITOR_REGIONS below are the fallback if that file cannot be loaded.
     (function () {
       const slot = document.getElementById('visitor-map-slot');
       const halosEl = document.getElementById('visitor-map-halos');
@@ -2073,7 +2079,14 @@
         tipEl.style.top = top + 'px';
       }
 
-      VISITOR_REGIONS.forEach(([name, count, pct, lat, lon]) => {
+      function renderMap(regions) {
+        halosEl.replaceChildren();
+        pinsEl.replaceChildren();
+        tipEl.classList.add('hidden');
+        regions.forEach(addPin);
+      }
+
+      function addPin([name, count, pct, lat, lon]) {
         const x = +(((lon + 180) / 360) * 800).toFixed(1);
         const y = +(((84 - lat) / 142) * 380).toFixed(1);
         let fill, r;
@@ -2116,7 +2129,89 @@
         c.addEventListener('mouseleave', () => tipEl.classList.add('hidden'));
         c.addEventListener('blur', () => tipEl.classList.add('hidden'));
         pinsEl.appendChild(c);
-      });
+      }
+
+      const fmt = n => n.toLocaleString('en-US');
+
+      function renderTopList(regions, regionCount) {
+        const listEl = document.getElementById('visitor-top-list');
+        const moreEl = document.getElementById('visitor-more');
+        if (!listEl || !moreEl || !regions.length) return;
+        const top = regions.slice(0, 8);
+        const max = top[0][1];
+        listEl.replaceChildren(...top.map(([name, count, pct], i) => {
+          const row = document.createElement('div');
+          row.innerHTML =
+            '<div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white"></span><span class="font-mono text-[11px] text-gink-subtle"></span></div>' +
+            '<div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full"></div></div>';
+          const [label, value] = row.firstElementChild.children;
+          label.textContent = name;
+          value.textContent = i < 2 ? `${fmt(count)} (${pct})` : fmt(count);
+          const bar = row.lastElementChild.firstElementChild;
+          bar.classList.add(i < 3 ? 'bg-gblue' : i < 6 ? 'bg-gblue/75' : 'bg-gblue/55');
+          bar.style.width = Math.max(2, (count / max) * 100).toFixed(1) + '%';
+          return row;
+        }));
+        const next = regions.slice(8, 16).map(([name, count]) => `${name} (${fmt(count)})`).join(', ');
+        const more = regionCount - top.length;
+        moreEl.textContent = more > 0 && next ? `+ ${more} more regions incl. ${next} & more.` : '';
+      }
+
+      // history: [time, running total], one entry per change. Returns null if it does not reach back 24h.
+      function visitsLast24h(data) {
+        const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+        const before = (data.history || []).filter(([time]) => Date.parse(time) <= cutoff);
+        return before.length ? Math.max(0, data.visits - before[before.length - 1][1]) : null;
+      }
+
+      function applyLiveData(data) {
+        const valid = data && Array.isArray(data.regions) && data.regions.length &&
+          [data.visits, data.unique, data.regionCount].every(n => Number.isInteger(n) && n > 0);
+        if (!valid) throw new Error('unexpected visitors.json format');
+        const regions = data.regions.map(r => {
+          const p = (r.count / data.unique) * 100;
+          return [r.name, r.count, p < 0.1 ? '<0.1%' : p.toFixed(1) + '%', r.lat, r.lon];
+        });
+        renderMap(regions);
+        renderTopList(regions, data.regionCount);
+        const stats = { visits: data.visits, unique: data.unique, regions: data.regionCount };
+        const last24h = visitsLast24h(data);
+        if (last24h !== null) stats.last24h = last24h;
+        document.getElementById('visitor-24h').classList.toggle('hidden', last24h === null);
+        document.querySelectorAll('[data-visitor-stat]').forEach(el => {
+          const value = stats[el.dataset.visitorStat];
+          if (value !== undefined) el.textContent = fmt(value);
+        });
+        const when = new Date(data.updated);
+        if (!isNaN(when)) {
+          const day = when.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+          document.getElementById('visitor-updated').textContent = ` · updated ${day}`;
+          document.getElementById('visitor-month').textContent =
+            when.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+        }
+      }
+
+      // raw.githubusercontent.com serves the newest commit even when Pages has not rebuilt;
+      // the copy on this site is the backup.
+      async function loadLiveData() {
+        const sources = [
+          'https://raw.githubusercontent.com/grandzeng/grandzeng.github.io/master/data/visitors.json',
+          'data/visitors.json',
+        ];
+        for (const url of sources) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            applyLiveData(await res.json());
+            return;
+          } catch (err) {
+            console.warn('Visitor data unavailable from', url, err);
+          }
+        }
+      }
+
+      renderMap(VISITOR_REGIONS);
+      loadLiveData();
     })();
 
     // ---- Keyboard Shortcut: "/" focuses paper search, "Esc" clears ----

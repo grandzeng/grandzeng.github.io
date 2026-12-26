@@ -1,0 +1,386 @@
+{
+ "updated": "2026-12-26T19:09:47Z",
+ "visits": 5831,
+ "unique": 4594,
+ "regionCount": 61,
+ "regions": [
+  {
+   "name": "United States",
+   "count": 2982,
+   "lat": 38.8,
+   "lon": -97.5
+  },
+  {
+   "name": "China",
+   "count": 1085,
+   "lat": 35.0,
+   "lon": 105.0
+  },
+  {
+   "name": "Japan",
+   "count": 64,
+   "lat": 36.2,
+   "lon": 138.3
+  },
+  {
+   "name": "India",
+   "count": 48,
+   "lat": 21.0,
+   "lon": 78.9
+  },
+  {
+   "name": "Singapore",
+   "count": 42,
+   "lat": 1.35,
+   "lon": 103.8
+  },
+  {
+   "name": "Hong Kong",
+   "count": 38,
+   "lat": 22.3,
+   "lon": 114.2
+  },
+  {
+   "name": "Canada",
+   "count": 31,
+   "lat": 55.0,
+   "lon": -106.0
+  },
+  {
+   "name": "Germany",
+   "count": 31,
+   "lat": 51.2,
+   "lon": 10.4
+  },
+  {
+   "name": "United Kingdom",
+   "count": 25,
+   "lat": 54.0,
+   "lon": -2.5
+  },
+  {
+   "name": "Russia",
+   "count": 22,
+   "lat": 60.0,
+   "lon": 90.0
+  },
+  {
+   "name": "South Korea",
+   "count": 22,
+   "lat": 36.5,
+   "lon": 127.8
+  },
+  {
+   "name": "Brazil",
+   "count": 14,
+   "lat": -14.2,
+   "lon": -51.9
+  },
+  {
+   "name": "Netherlands",
+   "count": 14,
+   "lat": 52.3,
+   "lon": 5.3
+  },
+  {
+   "name": "Australia",
+   "count": 12,
+   "lat": -25.3,
+   "lon": 133.8
+  },
+  {
+   "name": "Taiwan",
+   "count": 12,
+   "lat": 23.7,
+   "lon": 121.0
+  },
+  {
+   "name": "France",
+   "count": 10,
+   "lat": 46.6,
+   "lon": 2.2
+  },
+  {
+   "name": "Italy",
+   "count": 8,
+   "lat": 42.8,
+   "lon": 12.6
+  },
+  {
+   "name": "Vietnam",
+   "count": 8,
+   "lat": 16.0,
+   "lon": 107.8
+  },
+  {
+   "name": "Indonesia",
+   "count": 7,
+   "lat": -2.5,
+   "lon": 118.0
+  },
+  {
+   "name": "Nigeria",
+   "count": 6,
+   "lat": 9.1,
+   "lon": 8.7
+  },
+  {
+   "name": "Spain",
+   "count": 6,
+   "lat": 40.4,
+   "lon": -3.7
+  },
+  {
+   "name": "Iran",
+   "count": 5,
+   "lat": 32.4,
+   "lon": 53.7
+  },
+  {
+   "name": "Pakistan",
+   "count": 5,
+   "lat": 30.4,
+   "lon": 69.3
+  },
+  {
+   "name": "Philippines",
+   "count": 5,
+   "lat": 12.9,
+   "lon": 121.8
+  },
+  {
+   "name": "Bangladesh",
+   "count": 4,
+   "lat": 23.7,
+   "lon": 90.4
+  },
+  {
+   "name": "Belgium",
+   "count": 4,
+   "lat": 50.8,
+   "lon": 4.5
+  },
+  {
+   "name": "Malaysia",
+   "count": 4,
+   "lat": 4.2,
+   "lon": 102.0
+  },
+  {
+   "name": "New Zealand",
+   "count": 4,
+   "lat": -41.3,
+   "lon": 174.0
+  },
+  {
+   "name": "Switzerland",
+   "count": 4,
+   "lat": 46.8,
+   "lon": 8.2
+  },
+  {
+   "name": "Mexico",
+   "count": 3,
+   "lat": 23.6,
+   "lon": -102.5
+  },
+  {
+   "name": "Portugal",
+   "count": 3,
+   "lat": 39.4,
+   "lon": -8.2
+  },
+  {
+   "name": "Tunisia",
+   "count": 3,
+   "lat": 34.0,
+   "lon": 9.5
+  },
+  {
+   "name": "Colombia",
+   "count": 2,
+   "lat": 4.6,
+   "lon": -74.1
+  },
+  {
+   "name": "Ireland",
+   "count": 2,
+   "lat": 53.4,
+   "lon": -8.2
+  },
+  {
+   "name": "Turkey",
+   "count": 2,
+   "lat": 39.0,
+   "lon": 35.2
+  },
+  {
+   "name": "British Virgin Islands",
+   "count": 1,
+   "lat": 18.4,
+   "lon": -64.6
+  },
+  {
+   "name": "Bulgaria",
+   "count": 1,
+   "lat": 42.7,
+   "lon": 25.5
+  },
+  {
+   "name": "Denmark",
+   "count": 1,
+   "lat": 56.0,
+   "lon": 10.0
+  },
+  {
+   "name": "Egypt",
+   "count": 1,
+   "lat": 26.8,
+   "lon": 30.8
+  },
+  {
+   "name": "Finland",
+   "count": 1,
+   "lat": 64.0,
+   "lon": 26.0
+  },
+  {
+   "name": "Greece",
+   "count": 1,
+   "lat": 39.1,
+   "lon": 21.8
+  },
+  {
+   "name": "Jordan",
+   "count": 1,
+   "lat": 31.2,
+   "lon": 36.5
+  },
+  {
+   "name": "Latvia",
+   "count": 1,
+   "lat": 56.9,
+   "lon": 24.6
+  },
+  {
+   "name": "Luxembourg",
+   "count": 1,
+   "lat": 49.8,
+   "lon": 6.2
+  },
+  {
+   "name": "Macau",
+   "count": 1,
+   "lat": 22.2,
+   "lon": 113.5
+  },
+  {
+   "name": "Malta",
+   "count": 1,
+   "lat": 35.8,
+   "lon": 14.6
+  },
+  {
+   "name": "Myanmar",
+   "count": 1,
+   "lat": 21.9,
+   "lon": 96.0
+  },
+  {
+   "name": "Nepal",
+   "count": 1,
+   "lat": 28.4,
+   "lon": 84.1
+  },
+  {
+   "name": "North Macedonia",
+   "count": 1,
+   "lat": 41.8,
+   "lon": 22
+  },
+  {
+   "name": "Poland",
+   "count": 1,
+   "lat": 52.0,
+   "lon": 19.1
+  },
+  {
+   "name": "Puerto Rico",
+   "count": 1,
+   "lat": 18.2,
+   "lon": -66.6
+  },
+  {
+   "name": "Saudi Arabia",
+   "count": 1,
+   "lat": 23.9,
+   "lon": 45.1
+  },
+  {
+   "name": "Serbia",
+   "count": 1,
+   "lat": 44.0,
+   "lon": 21.0
+  },
+  {
+   "name": "Sweden",
+   "count": 1,
+   "lat": 62.0,
+   "lon": 15.0
+  },
+  {
+   "name": "Thailand",
+   "count": 1,
+   "lat": 15.9,
+   "lon": 101.0
+  },
+  {
+   "name": "Togo",
+   "count": 1,
+   "lat": 8.6,
+   "lon": 0.8
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "count": 1,
+   "lat": 11,
+   "lon": -61
+  },
+  {
+   "name": "Ukraine",
+   "count": 1,
+   "lat": 48.4,
+   "lon": 31.2
+  },
+  {
+   "name": "United Arab Emirates",
+   "count": 1,
+   "lat": 24.0,
+   "lon": 54.0
+  },
+  {
+   "name": "Venezuela",
+   "count": 1,
+   "lat": 6.4,
+   "lon": -66.6
+  }
+ ],
+ "history": [
+  [
+   "2026-12-25T08:00:00Z",
+   5819
+  ],
+  [
+   "2026-12-26T08:00:00Z",
+   5829
+  ],
+  [
+   "2026-12-26T19:04:09Z",
+   5830
+  ],
+  [
+   "2026-12-26T19:09:47Z",
+   5831
+  ]
+ ]
+}
