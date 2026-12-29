@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T03:41:28Z",
- "visits": 5841,
- "unique": 4598,
+ "updated": "2026-12-29T14:57:27Z",
+ "visits": 5842,
+ "unique": 4599,
  "regionCount": 61,
  "regions": [
   {
@@ -71,16 +71,16 @@
    "lon": 127.8
   },
   {
+   "name": "Netherlands",
+   "count": 15,
+   "lat": 52.3,
+   "lon": 5.3
+  },
+  {
    "name": "Brazil",
    "count": 14,
    "lat": -14.2,
    "lon": -51.9
-  },
-  {
-   "name": "Netherlands",
-   "count": 14,
-   "lat": 52.3,
-   "lon": 5.3
   },
   {
    "name": "Australia",
@@ -373,6 +373,10 @@
   [
    "2026-12-29T03:41:28Z",
    5841
+  ],
+  [
+   "2026-12-29T14:57:27Z",
+   5842
   ]
  ]
 }
